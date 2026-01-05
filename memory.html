@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory | Know my LIFE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --ocean-accent: #15d8c5;
+            --dark-bg: #0a0a0a;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--dark-bg); 
+            color: #ffffff; 
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        .text-pink { color: var(--ocean-accent) !important; }
+
+        /* Navbar */
+        .navbar { 
+            background: rgba(10, 10, 10, 0.8) !important; 
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border) !important; 
+        }
+        .nav-link { color: rgba(255,255,255,0.6) !important; font-size: 10px; letter-spacing: 0.2em; }
+        .nav-link.active { color: var(--ocean-accent) !important; }
+
+        /* Section Styling */
+        .activity-section { padding: 80px 0; }
+        .header-title { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+        .line-accent { width: 60px; height: 1px; background: var(--ocean-accent); margin: 20px auto; }
+
+        /* Swiper Container */
+        .swiper { width: 100%; padding-top: 50px; padding-bottom: 100px; }
+
+        .swiper-slide {
+            width: 600px; 
+            height: 400px; 
+            position: relative; /* สำคัญสำหรับการวาง Caption */
+            filter: grayscale(100%);
+            transition: 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 15px;
+            overflow: hidden; /* ตัดส่วนเกินของรูปและ gradient */
+        }
+
+        .swiper-slide-active {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- ส่วนที่เพิ่ม/แก้ไข: คำบรรยายใต้รูป --- */
+        .caption-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 20px 20px;
+            /* ไล่เฉดสีดำจากล่างขึ้นบน เพื่อให้ตัวหนังสืออ่านง่าย */
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.5s ease all;
+            transition-delay: 0.3s;
+        }
+
+        /* แสดง Caption เฉพาะสไลด์ที่อยู่ตรงกลาง */
+        .swiper-slide-active .caption-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .caption-text {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .caption-tag {
+            display: inline-block;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--ocean-accent);
+            letter-spacing: 0.2em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* Navigation Buttons */
+        .btn-outline-pink {
+            border: 1px solid var(--ocean-accent);
+            color: var(--ocean-accent);
+            padding: 12px 30px;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: 0.4s;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-outline-pink:hover { 
+            background: var(--ocean-accent); 
+            color: #000; 
+        }
+
+        @media (max-width: 992px) {
+            .swiper-slide { width: 85vw; height: 56vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold serif text-pink" href="index.html" style="font-size: 14px; letter-spacing: 0.3em;">METPHIES</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">HOME</a>
+                <a class="nav-link" href="about.html">ABOUT</a>
+                <a class="nav-link active" href="memory.html">MEMORY</a>
+                <a class="nav-link" href="interests.html">INTERESTS</a>
+                <a class="nav-link" href="contact.html">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid activity-section mt-5">
+        <div class="text-center mb-2" data-aos="fade-up">
+            <h6 class="text-pink mb-3 small fw-bold text-uppercase" style="letter-spacing: 0.3em;">Archive</h6>
+            <h2 class="serif italic header-title">Memorable Memories</h2>
+            <div class="line-accent"></div>
+        </div>
+
+        <div class="swiper myActivitySwiper" data-aos="zoom-in">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="grap.jpg" alt="Activity 1">
+                    <div class="caption-overlay">
+                        <span class="caption-tag">Work & Design</span>
+                        <p class="caption-text">The graphic design team is from the PR Department.</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img src="rahut.jpg" alt="Activity 2">
+                    <div class="caption-overlay">
+                        <span class="caption-tag">Tradition</span>
+                        <p class="caption-text">Sai RaHat Family within the Faculty</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img src="rahut2.jpg" alt="Activity 3">
+                    <div class="caption-overlay">
+                        <span class="caption-tag">First Meet</span>
+                        <p class="caption-text">The first photo with the Dek68 classmates.</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img src="sea.jpg" alt="Activity 4">
+                    <div class="caption-overlay">
+                        <span class="caption-tag">Travel</span>
+                        <p class="caption-text">My first ever trip, together with my best friend.</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img src="friend.jpg" alt="Activity 5">
+                    <div class="caption-overlay">
+                        <span class="caption-tag">Friendship</span>
+                        <p class="caption-text">My first photo with my group of friends at university.</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img src="smo.jpg" alt="Activity 6">
+                    <div class="caption-overlay">
+                        <span class="caption-tag">Club Life</span>
+                        <p class="caption-text">Group photo with the club members.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+
+        <div class="container text-center pb-5" data-aos="fade-up">
+            <div class="d-flex justify-content-center gap-3">
+                <a href="about.html" class="btn-outline-pink">
+                    <i class="fas fa-chevron-left me-2"></i> Back to Bio
+                </a>
+                <a href="interests.html" class="btn-outline-pink">
+                    Next to Interests <i class="fas fa-chevron-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+
+        var swiper = new Swiper(".myActivitySwiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            loop: true,
+            speed: 1000,
+            coverflowEffect: {
+                rotate: 0,
+                stretch: 80, 
+                depth: 200,
+                modifier: 1,
+                slideShadows: false,
+            },
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+</body>
+</html>
